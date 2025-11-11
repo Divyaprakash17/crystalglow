@@ -3,29 +3,33 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Handshake, Users, TrendingUp, Award } from "lucide-react";
+import { Building2, Wrench, CheckCircle, Users } from "lucide-react";
 
 const BusinessWithUs = () => {
   const benefits = [
     {
-      icon: Handshake,
-      title: "Trusted Partnership",
-      description: "Build long-term relationships with competitive pricing and reliable supply.",
+      icon: Building2,
+      title: "State-of-the-Art Facility",
+      description: "Advanced manufacturing with cutting-edge technology for superior quality products.",
+      image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&h=300&fit=crop",
+    },
+    {
+      icon: Wrench,
+      title: "Quality Assurance",
+      description: "Rigorous testing and quality control at every stage of production.",
+      image: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=300&fit=crop",
+    },
+    {
+      icon: CheckCircle,
+      title: "Industry Leader",
+      description: "70+ franchises PAN India with proven track record of excellence.",
+      image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop",
     },
     {
       icon: Users,
       title: "Dealer Network",
       description: "Join our extensive network of authorized dealers across the region.",
-    },
-    {
-      icon: TrendingUp,
-      title: "Growth Support",
-      description: "Get marketing materials, training, and technical support for your business.",
-    },
-    {
-      icon: Award,
-      title: "Quality Assurance",
-      description: "Premium products backed by certifications and comprehensive warranties.",
+      image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop",
     },
   ];
 
@@ -37,11 +41,10 @@ const BusinessWithUs = () => {
         <div className="container mx-auto px-4">
           <div className="text-center mb-20 animate-fade-in">
             <h1 className="text-5xl md:text-6xl font-bold mb-6 text-gradient leading-tight">
-              Partner With Us
+              Business With Us
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Join Crystal Glow's growing network of dealers and partners. Together, we can bring 
-              premium uPVC solutions to more customers.
+              With a fabrication network of over 70 franchise PAN India, Crystal Glow is looking forward to expand its network across India and abroad. uPVC Window, door and pre-fab is the most upcoming concept in construction technology, a uPVC fabrication unit can be a great idea to invest for interested entrepreneurs.
             </p>
           </div>
 
@@ -49,11 +52,15 @@ const BusinessWithUs = () => {
             {benefits.map((benefit, index) => (
               <div
                 key={index}
-                className="bg-card p-8 rounded-2xl shadow-soft hover:shadow-elevated transition-all duration-500 hover:-translate-y-2 group animate-scale-in border border-border/50"
+                className="bg-card p-8 rounded-2xl shadow-soft text-center hover:shadow-elevated transition-all duration-500 hover:-translate-y-2 group animate-scale-in border border-border/50 overflow-hidden flex flex-col"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
-                <div className="bg-gradient-primary p-4 rounded-xl inline-block mb-5 group-hover:scale-110 transition-transform duration-300 shadow-brand">
-                  <benefit.icon className="h-7 w-7 text-primary-foreground" />
+                <div className="mb-5 rounded-xl overflow-hidden h-40 w-full">
+                  <img
+                    src={benefit.image}
+                    alt={benefit.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
                 </div>
                 <h3 className="text-xl font-bold mb-3 text-card-foreground">
                   {benefit.title}
@@ -67,54 +74,61 @@ const BusinessWithUs = () => {
 
           <div className="max-w-3xl mx-auto bg-card p-10 rounded-2xl shadow-elevated border border-border/50 animate-slide-up">
             <h3 className="text-3xl font-bold mb-8 text-center text-gradient">
-              Become a Partner
+              Crystal Glow
             </h3>
             <form className="space-y-8">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-card-foreground">
-                    Company Name
-                  </label>
-                  <Input placeholder="Your company name" />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-card-foreground">
-                    Contact Person
-                  </label>
-                  <Input placeholder="Full name" />
-                </div>
-              </div>
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-card-foreground">
-                    Email
-                  </label>
-                  <Input type="email" placeholder="company@email.com" />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-card-foreground">
-                    Phone
-                  </label>
-                  <Input type="tel" placeholder="+91 1234567890" />
-                </div>
-              </div>
               <div>
                 <label className="block text-sm font-medium mb-2 text-card-foreground">
-                  Business Type
+                  Name of Contact Person:*
                 </label>
-                <Input placeholder="e.g., Retailer, Distributor, Contractor" />
+                <Input placeholder="Full name" required />
               </div>
               <div>
                 <label className="block text-sm font-medium mb-2 text-card-foreground">
-                  Tell us about your business
+                  Email:*
+                </label>
+                <Input type="email" placeholder="your@email.com" required />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-2 text-card-foreground">
+                  Tel. No. / Cell No.:*
+                </label>
+                <Input type="tel" placeholder="+91 " required />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-2 text-card-foreground">
+                  Address / City / Location:*
+                </label>
+                <Input placeholder="Your location" required />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-2 text-card-foreground">
+                  Subject:*
+                </label>
+                <Input placeholder="Subject" required />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-2 text-card-foreground">
+                  Select a country
+                </label>
+                <select className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                  <option value="">Select a country</option>
+                  <option value="India">India</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-2 text-card-foreground">
+                  Requirements Details:*
                 </label>
                 <Textarea
-                  placeholder="Share your business details, experience, and why you'd like to partner with us..."
+                  placeholder="Enter your requirements details..."
                   rows={5}
+                  required
                 />
               </div>
               <Button className="w-full bg-gradient-primary hover:shadow-brand transition-all duration-300 shadow-sm hover:scale-[1.02] py-6 text-base font-semibold">
-                Submit Partnership Request
+                Submit
               </Button>
             </form>
           </div>
