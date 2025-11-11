@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link, useLocation } from "react-router-dom";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,19 +17,14 @@ const Header = () => {
   }, []);
 
   const menuItems = [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Products", href: "#products" },
-    { label: "Contact", href: "#contact" },
+    { label: "Home", href: "/" },
+    { label: "About Us", href: "/about" },
+    { label: "Products", href: "/products" },
+    { label: "Contact Us", href: "/contact" },
+    { label: "Business with Us", href: "/business-with-us" },
   ];
 
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setIsMobileMenuOpen(false);
-    }
-  };
+  const isActive = (href: string) => location.pathname === href;
 
   return (
     <header
@@ -46,17 +43,23 @@ const Header = () => {
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center space-x-8">
             {menuItems.map((item) => (
-              <button
+              <Link
                 key={item.label}
-                onClick={() => scrollToSection(item.href)}
-                className="text-foreground/80 hover:text-primary transition-all duration-300 font-medium text-sm relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-gradient-primary after:transition-all after:duration-300 hover:after:w-full"
+                to={item.href}
+                className={`text-foreground/80 hover:text-primary transition-all duration-300 font-medium text-sm relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:bg-gradient-primary after:transition-all after:duration-300 ${
+                  isActive(item.href) 
+                    ? "text-primary after:w-full" 
+                    : "after:w-0 hover:after:w-full"
+                }`}
               >
                 {item.label}
-              </button>
+              </Link>
             ))}
-            <Button className="bg-gradient-primary hover:shadow-brand transition-all duration-300 shadow-sm hover:scale-105">
-              Get Quote
-            </Button>
+            <Link to="/get-quote">
+              <Button className="bg-gradient-primary hover:shadow-brand transition-all duration-300 shadow-sm hover:scale-105">
+                Get Quote
+              </Button>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -76,17 +79,22 @@ const Header = () => {
         {isMobileMenuOpen && (
           <div className="md:hidden mt-4 pb-4 space-y-4">
             {menuItems.map((item) => (
-              <button
+              <Link
                 key={item.label}
-                onClick={() => scrollToSection(item.href)}
-                className="block w-full text-left text-foreground hover:text-primary transition-colors font-medium py-2"
+                to={item.href}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`block w-full text-left hover:text-primary transition-colors font-medium py-2 ${
+                  isActive(item.href) ? "text-primary" : "text-foreground"
+                }`}
               >
                 {item.label}
-              </button>
+              </Link>
             ))}
-            <Button className="w-full bg-gradient-primary hover:opacity-90">
-              Get Quote
-            </Button>
+            <Link to="/get-quote" onClick={() => setIsMobileMenuOpen(false)}>
+              <Button className="w-full bg-gradient-primary hover:opacity-90">
+                Get Quote
+              </Button>
+            </Link>
           </div>
         )}
       </nav>
