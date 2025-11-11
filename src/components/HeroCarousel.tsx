@@ -54,19 +54,19 @@ const HeroCarousel = () => {
           <img
             src={slide.image}
             alt={slide.title}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover scale-105"
           />
           <div className="absolute inset-0 z-20 flex items-center justify-center">
             <div className="container mx-auto px-4 text-center text-primary-foreground">
-              <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-fade-in">
+              <h1 className="text-5xl md:text-7xl font-bold mb-8 animate-fade-in drop-shadow-2xl leading-tight">
                 {slide.title}
               </h1>
-              <p className="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">
+              <p className="text-xl md:text-2xl mb-10 max-w-3xl mx-auto font-light drop-shadow-lg leading-relaxed">
                 {slide.description}
               </p>
               <Button
                 size="lg"
-                className="bg-primary-foreground text-primary hover:bg-primary-foreground/90"
+                className="bg-primary-foreground text-primary hover:bg-primary-foreground/95 shadow-2xl hover:shadow-glow hover:scale-105 transition-all duration-300 px-10 py-6 text-lg font-semibold"
               >
                 Explore Products
               </Button>
@@ -78,15 +78,15 @@ const HeroCarousel = () => {
       {/* Navigation Buttons */}
       <button
         onClick={prevSlide}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-30 bg-background/20 backdrop-blur-sm hover:bg-background/40 text-primary-foreground p-2 rounded-full transition-all"
+        className="absolute left-6 top-1/2 -translate-y-1/2 z-30 bg-background/10 backdrop-blur-md hover:bg-background/30 text-primary-foreground p-3 rounded-full transition-all duration-300 hover:scale-110 shadow-2xl"
       >
-        <ChevronLeft className="h-8 w-8" />
+        <ChevronLeft className="h-7 w-7" />
       </button>
       <button
         onClick={nextSlide}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-30 bg-background/20 backdrop-blur-sm hover:bg-background/40 text-primary-foreground p-2 rounded-full transition-all"
+        className="absolute right-6 top-1/2 -translate-y-1/2 z-30 bg-background/10 backdrop-blur-md hover:bg-background/30 text-primary-foreground p-3 rounded-full transition-all duration-300 hover:scale-110 shadow-2xl"
       >
-        <ChevronRight className="h-8 w-8" />
+        <ChevronRight className="h-7 w-7" />
       </button>
 
       {/* Slide Indicators */}

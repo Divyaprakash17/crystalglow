@@ -62,17 +62,22 @@ export default {
           cyan: "hsl(var(--brand-cyan))",
           light: "hsl(var(--brand-light))",
           glow: "hsl(var(--brand-glow))",
+          dark: "hsl(var(--brand-dark))",
         },
       },
       backgroundImage: {
         "gradient-primary": "var(--gradient-primary)",
         "gradient-hero": "var(--gradient-hero)",
         "gradient-accent": "var(--gradient-accent)",
+        "gradient-glass": "var(--gradient-glass)",
+        "gradient-overlay": "var(--gradient-overlay)",
       },
       boxShadow: {
         brand: "var(--shadow-brand)",
         glow: "var(--shadow-glow)",
         card: "var(--shadow-card)",
+        elevated: "var(--shadow-elevated)",
+        soft: "var(--shadow-soft)",
       },
       borderRadius: {
         lg: "var(--radius)",

@@ -23,25 +23,28 @@ const ContactSection = () => {
   ];
 
   return (
-    <section id="contact" className="py-20 bg-gradient-accent">
+    <section id="contact" className="py-24 bg-gradient-accent">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
+        <div className="text-center mb-20 animate-fade-in">
+          <h2 className="text-5xl md:text-6xl font-bold mb-6 text-gradient leading-tight">
             Get In Touch
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
             Have a question or want to request a quote? We're here to help!
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 mb-16">
+        <div className="grid md:grid-cols-3 gap-8 mb-20">
           {contactInfo.map((item, index) => (
             <div
               key={index}
-              className="bg-card p-6 rounded-lg shadow-card text-center hover:shadow-glow transition-all"
+              className="bg-card p-8 rounded-2xl shadow-soft text-center hover:shadow-elevated transition-all duration-500 hover:-translate-y-2 group animate-scale-in border border-border/50"
+              style={{ animationDelay: `${index * 100}ms` }}
             >
-              <item.icon className="h-10 w-10 text-primary mx-auto mb-4" />
-              <h3 className="text-lg font-semibold mb-2 text-card-foreground">
+              <div className="bg-gradient-primary p-4 rounded-xl inline-block mb-5 group-hover:scale-110 transition-transform duration-300 shadow-brand">
+                <item.icon className="h-7 w-7 text-primary-foreground" />
+              </div>
+              <h3 className="text-lg font-bold mb-3 text-card-foreground">
                 {item.title}
               </h3>
               <p className="text-muted-foreground">{item.details}</p>
@@ -49,8 +52,8 @@ const ContactSection = () => {
           ))}
         </div>
 
-        <div className="max-w-2xl mx-auto bg-card p-8 rounded-lg shadow-brand">
-          <form className="space-y-6">
+        <div className="max-w-3xl mx-auto bg-card p-10 rounded-2xl shadow-elevated border border-border/50 animate-slide-up">
+          <form className="space-y-8">
             <div className="grid md:grid-cols-2 gap-6">
               <div>
                 <label className="block text-sm font-medium mb-2 text-card-foreground">
@@ -80,7 +83,7 @@ const ContactSection = () => {
                 rows={5}
               />
             </div>
-            <Button className="w-full bg-gradient-primary hover:opacity-90">
+            <Button className="w-full bg-gradient-primary hover:shadow-brand transition-all duration-300 shadow-sm hover:scale-[1.02] py-6 text-base font-semibold">
               Send Message
             </Button>
           </form>

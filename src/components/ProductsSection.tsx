@@ -30,14 +30,15 @@ const ProductsSection = () => {
   ];
 
   return (
-    <section id="products" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
+    <section id="products" className="py-24 bg-background relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-accent opacity-50" />
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="text-center mb-20 animate-slide-up">
+          <h2 className="text-5xl md:text-6xl font-bold mb-6 text-gradient leading-tight">
             Our Products
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Discover our comprehensive range of premium uPVC windows and doors
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+            Discover our comprehensive range of premium uPVC windows and doors engineered for excellence
           </p>
         </div>
 
@@ -45,29 +46,33 @@ const ProductsSection = () => {
           {products.map((product, index) => (
             <div
               key={index}
-              className="group bg-card rounded-lg overflow-hidden shadow-card hover:shadow-brand transition-all duration-300"
+              className="group bg-card rounded-2xl overflow-hidden shadow-soft hover:shadow-elevated transition-all duration-500 hover:-translate-y-2 animate-scale-in"
+              style={{ animationDelay: `${index * 100}ms` }}
             >
               <div className="relative overflow-hidden aspect-square">
                 <img
                   src={product.image}
                   alt={product.title}
-                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-cover transform group-hover:scale-125 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-gradient-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute bottom-0 left-0 right-0 p-6 text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                  <ArrowRight className="h-8 w-8 mb-2" />
+                </div>
               </div>
-              <div className="p-6">
-                <h3 className="text-xl font-bold mb-2 text-card-foreground">
+              <div className="p-7">
+                <h3 className="text-xl font-bold mb-3 text-card-foreground group-hover:text-primary transition-colors duration-300">
                   {product.title}
                 </h3>
-                <p className="text-muted-foreground mb-4 line-clamp-2">
+                <p className="text-muted-foreground mb-5 line-clamp-2 leading-relaxed text-sm">
                   {product.description}
                 </p>
                 <Button
                   variant="ghost"
-                  className="group-hover:text-primary transition-colors p-0"
+                  className="group-hover:text-primary transition-colors p-0 font-semibold text-sm"
                 >
-                  View Details
-                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                  Learn More
+                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-2 transition-transform duration-300" />
                 </Button>
               </div>
             </div>
